@@ -1,17 +1,23 @@
-// One Emoji for the Market Today — u-jackxyz72-one-emoji-for-the-market-today-e2dadcd7
-// Writes exactly one emoji, and nothing else, to $MAKEFUN_OUTPUT_DIR/entry.txt.
-// The chosen emoji is the market-today read for Sunday 6 Dec 2026:
-// Bitcoin flash-crashed through $50,000 (first time since Aug 2024) and dipped
-// below $41,000 (first time since Jan 2024), while stocks sold off Friday
-// (S&P -1.47%, Nasdaq -2.37%, Nvidia -7.8%). The headstone is the deadpan
-// Tournament winner (20 candidates, 5 angles, pairwise + round-robin + final 3-way):
-// 🪦 beat 🧨 and 🤮 — the epitaph for $50k is the sharpest, funniest,
-// today-only read. Entry is 1 character, 4 bytes, no trailing newline.
+// One Emoji for the Market Today — v2.
+// Sunday 6 December 2026: Bitcoin has slid under $43,000, down about a fifth
+// in a day and a quarter in a week, on the week's defining story — the NSA,
+// White House and CISA warning that AI discoveries could break the
+// cryptography that secures Bitcoin wallets. The market's fear is not just
+// that prices fell; it is that the locks themselves might be picked.
+// One glyph, no words, no trailing newline.
+
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 
-const ENTRY_TEXT = "🪦";
+const EMOJI_FOR_TODAY = "\u{1F513}";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+// The gate wants 1–280 characters of non-blank UTF-8 text, and the brief
+// wants exactly one emoji: refuse to write anything else.
+if ([...EMOJI_FOR_TODAY].length !== 1) {
+  throw new Error("entry must be exactly one emoji");
+}
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR;
+if (!outDir) throw new Error("MAKEFUN_OUTPUT_DIR is not set");
+
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), ENTRY_TEXT, "utf8");
+writeFileSync(`${outDir}/entry.txt`, EMOJI_FOR_TODAY, "utf8");
